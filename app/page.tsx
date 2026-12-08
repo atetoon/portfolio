@@ -37,39 +37,17 @@ export default function HomePage() {
       {/* About */}
       <div className="space-y-4 font-sans text-[13px] leading-[1.8] text-[#49443e] dark:text-[#c0baae]">
         <p>
-          I&apos;m a computer science undergraduate and full-stack developer.
-          I enjoy building useful things for the web, working across the
-          frontend and backend, and learning how software systems fit together.
+          I&apos;m an indie web developer who builds useful things
+          that make everyday work a little easier.
         </p>
 
         <p>
-          My work includes projects like{" "}
-          <a
-            href="https://github.com/atetoon/askami"
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-[#211d19] underline decoration-[#a69b8e] underline-offset-2 dark:text-[#eeeae1]"
-          >
-            AskAMI
-          </a>
-          , along with web applications and backend projects using JavaScript,
-          React, Node.js, Express and databases. You can find more of my work
-          on{" "}
-          <a
-            href="https://github.com/atetoon"
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-[#211d19] underline decoration-[#a69b8e] underline-offset-2 dark:text-[#eeeae1]"
-          >
-            GitHub
-          </a>.
-        </p>
-
-        <p>
-          Outside programming, I enjoy photography, mythology, reading, and
-          exploring ideas about space and the cosmos.
+          Most of the time, you&apos;ll find me working on projects,
+          solving coding problems, or if you catch me AFK,
+          I&apos;m probably listening to music.
         </p>
       </div>
+
 
       {/* Social links */}
       <footer className="mt-[26px] font-sans text-[12px] text-[#625b52] dark:text-[#aaa397]">
