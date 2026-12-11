@@ -6,24 +6,27 @@ import ThemeToggle from "@/components/theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/#projects", label: "Work" },
+  { href: "/#work", label: "Work" },
   { href: "/blog", label: "Blog" },
   { href: "/resume.pdf", label: "Resume", external: true },
 ];
 
 export default function SiteNav() {
   return (
-    <nav className="sticky top-0 z-20 mb-[34px] w-full py-4 font-['Hanken_Grotesk'] font-medium backdrop-blur-sm">
+    <nav className="sticky top-0 z-30 mb-[34px] w-full border-b border-dashed border-border bg-background/80 px-6 py-4 font-['Hanken_Grotesk'] font-medium backdrop-blur-md">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          {links.map((link) =>
-            link.external ? (
+        <div className="flex items-center gap-7">
+          {links.map((link) => {
+            const className =
+              "text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground";
+
+            return link.external ? (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] text-[#929292] dark:text-[#999]"
+                className={className}
               >
                 {link.label}
               </a>
@@ -31,12 +34,12 @@ export default function SiteNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[13px] text-[#929292] dark:text-[#999]"
+                className={className}
               >
                 {link.label}
               </Link>
-            )
-          )}
+            );
+          })}
         </div>
 
         <ThemeToggle />

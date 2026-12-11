@@ -209,3 +209,112 @@ body main {
 #work .fixed.left-0.top-0 .font-mono {
   color: var(--muted-foreground);
 }
+
+
+/* Interactive outer frame gutters */
+.frame-gutter {
+  width: max(0px, calc((100vw - 768px) / 2));
+}
+
+.frame-gutter-dots {
+  background-image: radial-gradient(
+   color-mix(in oklab, var(--muted-foreground) 18%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+.frame-gutter-dots-lit {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--primary) 75%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+  opacity: var(--gutter-lit, 0);
+  mask-image: radial-gradient(
+    circle 7.5rem at var(--gutter-x, -50%) var(--gutter-y, -50%),
+    black,
+    transparent 70%
+  );
+  transition: opacity 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-gutter-dots-lit {
+    transition: none;
+  }
+}
+
+/* Interactive outer frame gutters */
+.frame-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+}
+
+.frame-gutter:first-child {
+  left: calc(50% - 384px - 120px);
+}
+
+.frame-gutter:last-child {
+  right: calc(50% - 384px - 120px);
+}
+
+/* Base dot grid */
+.frame-gutter-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--muted-foreground) 24%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+.frame-gutter:first-child .frame-gutter-dots {
+  mask-image: linear-gradient(to right, transparent, black);
+}
+
+.frame-gutter:last-child .frame-gutter-dots {
+  mask-image: linear-gradient(to left, transparent, black);
+}
+
+/* Cursor spotlight */
+.frame-gutter-dots-lit {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--primary) 35%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+  opacity: var(--gutter-lit, 0);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Left: strongest near frame, fades toward left */
+.frame-gutter:first-child .frame-gutter-dots-lit {
+  mask-image:
+    radial-gradient(
+      circle 7.5rem at var(--gutter-x, -50%) var(--gutter-y, -50%),
+      black,
+      transparent 70%
+    ),
+    linear-gradient(to left, black, transparent);
+  mask-composite: intersect;
+}
+
+/* Right: strongest near frame, fades toward right */
+.frame-gutter:last-child .frame-gutter-dots-lit {
+  mask-image:
+    radial-gradient(
+      circle 7.5rem at var(--gutter-x, -50%) var(--gutter-y, -50%),
+      black,
+      transparent 70%
+    ),
+    linear-gradient(to right, black, transparent);
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-gutter-dots-lit {
+    transition: none;
+  }
+}
