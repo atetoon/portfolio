@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,13 +10,202 @@
   font-style: normal;
 }
 
+/* Theme tokens */
 @theme inline {
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument-serif);
   --font-press-start: var(--font-press-start-2p);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
+/* Light theme */
+:root {
+  color-scheme: light;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: oklch(0.488 0.243 264.376);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.707 0.165 254.624);
+  --primary-foreground: oklch(0.379 0.146 265.522);
+
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+/* Page background */
+html,
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Main portfolio frame */
+body main {
+  background-color: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+/* Interactive components */
 .dark .vt-root {
-  --vt-ink: #eeeae1;
+  --vt-ink: var(--foreground);
+}
+
+/* Section headings */
+.section-heading {
+  margin-bottom: 12px;
+  padding: 8px 24px;
+
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+
+  background-color: color-mix(
+    in oklab,
+    var(--muted) 20%,
+    transparent
+  );
+  color: var(--foreground);
+}
+
+/* Work section */
+#work {
+  border-top: 1px dashed var(--border);
+  padding-top: 1.5rem;
+  padding-bottom: 16px;
+}
+
+#work > h2 {
+  margin-bottom: 12px;
+}
+
+/* Project rows */
+#work a {
+  border-radius: 4px;
+  transition: background-color 180ms ease;
+}
+
+#work a:hover,
+#work a:focus-visible {
+  background-color: var(--accent);
+  outline: none;
+}
+
+/* Project name hover */
+#work a:hover > span > span:first-child,
+#work a:focus-visible > span > span:first-child {
+  color: var(--primary);
+}
+
+/* Project descriptions */
+#work a > span > span:last-child {
+  color: var(--muted-foreground);
+}
+
+/* Project arrow */
+#work a > span:last-child {
+  color: var(--muted-foreground);
+  opacity: 0.3;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+#work a:hover > span:last-child,
+#work a:focus-visible > span:last-child {
+  color: var(--primary);
+  opacity: 1;
+}
+
+/* Year-to-project spacing */
+#work button[aria-expanded] {
+  margin-bottom: 16px;
+}
+
+/* Floating project preview */
+#work .fixed.left-0.top-0 > div {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+}
+
+/* Preview image background */
+#work .fixed.left-0.top-0 .relative.overflow-hidden {
+  background-color: var(--muted);
+}
+
+/* Preview title and year */
+#work .fixed.left-0.top-0 .font-serif {
+  color: var(--foreground);
+}
+
+#work .fixed.left-0.top-0 .font-mono {
+  color: var(--muted-foreground);
 }

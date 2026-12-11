@@ -1,8 +1,10 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+
 import SiteNav from "@/components/site-nav";
 import ThemeProvider from "@/components/theme-provider";
+
 import {
   DM_Sans,
   Geist_Mono,
@@ -54,8 +56,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-white font-sans text-[#28231f] antialiased dark:bg-[#121010] dark:text-[#eeeae1]">
         <ThemeProvider>
-          <main className="mx-auto w-[calc(100%-40px)] max-w-[670px] py-[14px]">
-            <SiteNav />
+<main className="mx-auto min-h-screen w-[calc(100%-32px)] max-w-[768px] border-x border-[#e7e3dd] px-0 py-[14px] dark:border-[#302d29]">            <SiteNav />
             {children}
           </main>
         </ThemeProvider>
