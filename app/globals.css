@@ -212,9 +212,6 @@ body main {
 
 
 /* Interactive outer frame gutters */
-.frame-gutter {
-  width: max(0px, calc((100vw - 768px) / 2));
-}
 
 .frame-gutter-dots {
   background-image: radial-gradient(
@@ -254,7 +251,7 @@ body main {
 }
 
 .frame-gutter:first-child {
-  left: calc(50% - 384px - 120px);
+  left: calc(50% - 384px - 125px);
 }
 
 .frame-gutter:last-child {
@@ -317,4 +314,41 @@ body main {
   .frame-gutter-dots-lit {
     transition: none;
   }
+}
+
+
+.blueprint-bg {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.015) 10px,
+      rgba(0, 0, 0, 0.015) 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.015) 10px,
+      rgba(0, 0, 0, 0.015) 11px
+    );
+}
+
+.dark .blueprint-bg {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.01) 10px,
+      rgba(255, 255, 255, 0.01) 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.01) 10px,
+      rgba(255, 255, 255, 0.01) 11px
+    );
 }

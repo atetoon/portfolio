@@ -1,5 +1,6 @@
 
 import InteractiveProfile from "@/components/interactive-profile";
+import Socials from "@/components/socials";
 import { VerseText } from "@/components/verse-text";
 import WorkSection from "@/components/work-section";
 
@@ -57,6 +58,7 @@ export default function HomePage() {
 
       {/* Work */}
       <WorkSection />
+      <Socials />
 
       {/* Contact */}
       <section id="contact" className={`${sectionBorder} px-5 pb-6 pt-6`}>
