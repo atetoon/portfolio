@@ -78,9 +78,7 @@ export default function Stack() {
       {stack.map((category, index) => (
         <div
           key={category.label}
-          className={`flex flex-col gap-2.5 border-b border-border px-6 py-3.5 sm:flex-row sm:items-center sm:gap-6 ${
-            index === stack.length - 1 ? "border-none" : ""
-          }`}
+          className="flex flex-col gap-2.5 border-b border-border px-6 py-3.5 sm:flex-row sm:items-center sm:gap-6"
         >
           <span className="w-36 shrink-0 font-mono text-xs tracking-wider text-muted-foreground">
             {`${String(index + 1).padStart(2, "0")} ${category.label}`}

@@ -4,6 +4,7 @@ import Socials from "@/components/socials";
 import { VerseText } from "@/components/verse-text";
 import WorkSection from "@/components/work-section";
 import Stack from "@/components/stack";
+import { GitHubSection } from "@/components/landing/github-section";
 
 const sectionBorder =
   "border-t border-dashed border-[#e7e3dd] dark:border-[#302d29]";
@@ -57,10 +58,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Work */}
       <WorkSection />
       <Socials />
       <Stack />
+      <GitHubSection />
+      
 
       {/* Contact */}
       <section id="contact" className={`${sectionBorder} px-5 pb-6 pt-6`}>

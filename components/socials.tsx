@@ -15,7 +15,7 @@ const socials = [
     type: "external",
   },
   {
-    name: "X",
+    name: "X(Twitter)",
     handle: "@atetoon",
     href: "https://x.com/atetoon",
     icon: FaXTwitter,
